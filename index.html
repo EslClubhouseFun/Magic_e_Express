@@ -162,7 +162,9 @@ img{-webkit-user-drag:none;pointer-events:none}
 #rotate svg{width:160px;height:160px;margin-bottom:20px}
 @media (orientation:portrait) and (max-width:900px){#rotate{display:flex}}
 </style>
-<script data-goatcounter="https://eslclubhousefun.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- GoatCounter play counter (online only; does nothing offline) -->
+<script data-goatcounter="https://eslclubhousefun.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>function gcEvt(n){try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:n,title:n,event:true});}}catch(e){}}</script>
 </head>
 <body>
 <div id="stage">
@@ -613,7 +615,7 @@ function next(){
 
 /* ---------- finish ---------- */
 function finish(){
-  show("finish");
+  show("finish"); track("Level " + LEVELS[level].n + " - " + LEVELS[level].name + " - finished");
   $("finScore").textContent = stars + " / " + NQ;
   $("finTitle").textContent = stars >= 9 ? "Amazing!" : stars >= 6 ? "Great job!" : "You did it!";
   var row = $("starRow"); row.innerHTML = "";
@@ -642,9 +644,7 @@ function confetti(){
 }
 
 /* ---------- buttons ---------- */
-function track(name){
-  try { if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: "Magic e Express - " + name, title: name, event: true}); } catch(e){}
-}
+function track(name){ gcEvt("Magic e Express - " + name); }
 function startRound(lv){
   if(typeof lv === "number") level = lv;
   if(!activeFams().length) return;
